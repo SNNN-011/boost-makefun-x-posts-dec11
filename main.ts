@@ -16,11 +16,12 @@ if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
 }
 
 const statusPattern = /^https:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+$/;
-for (const post of posts) {
+posts.forEach((post: unknown, position: number) => {
   if (typeof post !== "string" || !statusPattern.test(post)) {
-    throw new Error(`invalid X status URL in POSTS.json: ${String(post)}`);
+    throw new Error(`POSTS.json posts[${position}] is not an X status URL: ${String(post)}`);
   }
-}
+});
 
+const outputPath = "/output/POSTS.json";
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/POSTS.json", JSON.stringify({ posts }, null, 2) + "\n", "utf8");
+writeFileSync(outputPath, JSON.stringify({ posts }, null, 2) + "\n", "utf8");
